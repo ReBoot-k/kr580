@@ -132,15 +132,15 @@ export default class CPU8080 {
             case 0x31: this.state.SP = this.nextWord(); break;
 
             // --- INX / DCX ---
-            case 0x03: this.registers.BC = (this.registers.BC + 1) & 0xffff; break;
-            case 0x13: this.registers.DE = (this.registers.DE + 1) & 0xffff; break;
-            case 0x23: this.registers.HL = (this.registers.HL + 1) & 0xffff; break;
-            case 0x33: this.state.SP = (this.state.SP + 1) & 0xffff; break;
+            case 0x03: this.registers.BC++; break;
+            case 0x13: this.registers.DE++; break;
+            case 0x23: this.registers.HL++; break;
+            case 0x33: this.state.SP++; break;
 
-            case 0x0b: this.registers.BC = (this.registers.BC - 1) & 0xffff; break;
-            case 0x1b: this.registers.DE = (this.registers.DE - 1) & 0xffff; break;
-            case 0x2b: this.registers.HL = (this.registers.HL - 1) & 0xffff; break;
-            case 0x3b: this.state.SP = (this.state.SP - 1) & 0xffff; break;
+            case 0x0b: this.registers.BC--; break;
+            case 0x1b: this.registers.DE--; break;
+            case 0x2b: this.registers.HL--; break;
+            case 0x3b: this.state.SP--; break;
 
             // --- DAD ---
             case 0x09: this.dad(this.registers.BC); break;
@@ -270,7 +270,7 @@ export default class CPU8080 {
 
     private nextByte(): number {
         const byte = this.readByteAt(this.state.PC);
-        this.state.PC = (this.state.PC + 1) & 0xffff;
+        this.state.PC++;
         return byte;
     }
 
@@ -281,13 +281,13 @@ export default class CPU8080 {
     }
 
     private push(value: number): void {
-        this.state.SP = (this.state.SP - 2) & 0xffff;
+        this.state.SP -= 2;
         this.writeWordAt(this.state.SP, value);
     }
 
     private pop(): number {
         const word = this.readWordAt(this.state.SP);
-        this.state.SP = (this.state.SP + 2) & 0xffff;
+        this.state.SP += 2;
         return word;
     }
 
