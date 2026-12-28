@@ -20,7 +20,7 @@ export interface CpuFlags {
 
 export class CpuState {
     readonly registers = new Registers();
-    readonly memory = new Uint8Array(MEMORY_SIZE);
+    readonly memory = new Uint8Array(MEMORY_SIZE).fill(0);
     readonly flags: CpuFlags = {
         CY: false,
         P: false,
